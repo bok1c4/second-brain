@@ -18,7 +18,7 @@ samo dve stvari: sam poziv, koji ide na Google Meet kao i svaki drugi, i tekst k
 šalješ Claudeu kad pritisneš dugme.
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph machine["Tvoja Linux mašina"]
         sb["servis second-brain<br/>127.0.0.1:8700"]
         cc["Claude Code<br/>claude -p"]
@@ -34,10 +34,10 @@ flowchart TB
 
     sb <-->|"HTTPS, Tailscale"| panel
     sb -->|"bot, transkript, zvuk"| vexa
-    sb -->|"upit unutra, odgovor napolje"| cc
-    vexa <-->|"pokreće bota, prima segmente"| bot
-    whisper <-->|"zvuk unutra, tekst napolje"| bot
-    meet <-->|"vidljiv učesnik"| bot
+    sb -->|"upit, odgovor"| cc
+    vexa <-->|"pokreće ga, prima tekst"| bot
+    whisper <-->|"zvuk tamo, tekst nazad"| bot
+    meet <-->|"ulazi u poziv"| bot
     cc <-->|"transkript, znanje,<br/>tvoje pitanje"| claude
 ```
 

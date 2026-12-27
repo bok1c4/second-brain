@@ -24,7 +24,7 @@ things leave it: the call itself, which goes to Google Meet like any other call,
 text you send to Claude when you press a button.
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph machine["Your Linux machine"]
         sb["second-brain service<br/>127.0.0.1:8700"]
         cc["Claude Code<br/>claude -p"]
@@ -40,10 +40,10 @@ flowchart TB
 
     sb <-->|"HTTPS, Tailscale"| panel
     sb -->|"bot, transcript, audio"| vexa
-    sb -->|"prompt in, answer out"| cc
-    vexa <-->|"starts bot, gets segments"| bot
+    sb -->|"prompt, answer"| cc
+    vexa <-->|"starts it, gets text"| bot
     whisper <-->|"audio in, text out"| bot
-    meet <-->|"visible participant"| bot
+    meet <-->|"joins the call"| bot
     cc <-->|"transcript, knowledge,<br/>your question"| claude
 ```
 
