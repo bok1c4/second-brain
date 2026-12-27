@@ -1,5 +1,13 @@
 # Second brain za pozive
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+![Platform: Linux with an NVIDIA GPU](https://img.shields.io/badge/platform-Linux%20%2B%20NVIDIA%20GPU-lightgrey.svg)
+![Self-hosted](https://img.shields.io/badge/self--hosted-yes-brightgreen.svg)
+![Transcription: local Whisper large-v3](https://img.shields.io/badge/transcription-local%20Whisper%20large--v3-orange.svg)
+![Meeting bot: Vexa v1.0.2](https://img.shields.io/badge/meeting%20bot-Vexa%20v1.0.2-8250df.svg)
+![Answers: Claude Code](https://img.shields.io/badge/answers-Claude%20Code-d97757.svg)
+
 [English](README.md) · Srpski
 
 Panel na tvojoj mašini koji tokom Google Meet poziva prikazuje transkript uživo i na
@@ -37,7 +45,7 @@ flowchart LR
     sb -->|"upit, odgovor"| cc
     vexa <-->|"pokreće ga, prima tekst"| bot
     whisper <-->|"zvuk tamo, tekst nazad"| bot
-    meet <-->|"ulazi u poziv"| bot
+    bot <-->|"ulazi u poziv"| meet
     cc <-->|"transkript, znanje,<br/>tvoje pitanje"| claude
 ```
 

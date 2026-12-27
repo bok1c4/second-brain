@@ -1,5 +1,13 @@
 # Second brain for calls
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+![Platform: Linux with an NVIDIA GPU](https://img.shields.io/badge/platform-Linux%20%2B%20NVIDIA%20GPU-lightgrey.svg)
+![Self-hosted](https://img.shields.io/badge/self--hosted-yes-brightgreen.svg)
+![Transcription: local Whisper large-v3](https://img.shields.io/badge/transcription-local%20Whisper%20large--v3-orange.svg)
+![Meeting bot: Vexa v1.0.2](https://img.shields.io/badge/meeting%20bot-Vexa%20v1.0.2-8250df.svg)
+![Answers: Claude Code](https://img.shields.io/badge/answers-Claude%20Code-d97757.svg)
+
 English · [Srpski](README.sr.md)
 
 A panel on your own machine that shows a live transcript of a Google Meet call and, at
@@ -43,7 +51,7 @@ flowchart LR
     sb -->|"prompt, answer"| cc
     vexa <-->|"starts it, gets text"| bot
     whisper <-->|"audio in, text out"| bot
-    meet <-->|"joins the call"| bot
+    bot <-->|"joins the call"| meet
     cc <-->|"transcript, knowledge,<br/>your question"| claude
 ```
 
