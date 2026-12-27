@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Second brain</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="call-title">
+    <h1 id="call-name">Nema otvorenog poziva</h1>
+    <span id="call-when"></span>
+  </div>
+  <p id="status" class="status" role="status" data-state="idle">
+    <span class="dot" aria-hidden="true"></span><span id="status-text">Beležnik nije u pozivu</span>
+  </p>
+</header>
+
+<form id="call-form" class="call-form" autocomplete="off">
+  <label class="field grow">Link poziva
+    <input id="meet-link" name="meet_link" type="text" inputmode="url" placeholder="meet.google.com/abc-defg-hij" required>
+  </label>
+  <label class="field">Klijent
+    <input id="client" name="client" type="text" list="clients" required>
+  </label>
+  <datalist id="clients"></datalist>
+  <label class="field">Jezik
+    <select id="language" name="language">
+      <option value="sr" selected>Srpski</option>
+      <option value="en">Engleski</option>
+      <option value="auto">Automatski</option>
+    </select>
+  </label>
+  <button id="send" type="submit" class="primary">Pošalji beležnika</button>
+  <button id="stop" type="button" class="quiet" hidden>Završi</button>
+  <p id="form-error" class="error" role="alert"></p>
+</form>
+
+<div class="notices">
+  <p id="limit-warning" class="notice" hidden>Poziv traje 50 minuta. Na besplatnom Google nalogu prekida se u 60.</p>
+  <p id="claude-warning" class="notice" hidden>Claude nije prijavljen pretplatom. Dugmad neće raditi; koristite &quot;Kopiraj za Claude&quot;.</p>
+  <p id="system-warning" class="notice bad" role="alert" hidden></p>
+  <p id="call-error" class="notice bad" hidden></p>
+</div>
+
+<main class="pad">
+  <section class="pane transcript" aria-labelledby="transcript-title">
+    <div class="pane-head">
+      <h2 id="transcript-title">Transkript uživo</h2>
+      <span id="clock" class="clock" title="Trajanje poziva"></span>
+    </div>
+    <div id="transcript-scroll" class="scroll" tabindex="0">
+      <p id="hint" class="hint" hidden>Recite klijentu da se razgovor transkribuje.</p>
+      <p id="empty" class="hint">Nalepite link poziva i pošaljite beležnika. Transkript će teći ovde.</p>
+      <ol id="segments" class="segments"></ol>
+    </div>
+  </section>
+
+  <section class="pane brain" aria-labelledby="brain-title">
+    <div class="pane-head">
+      <h2 id="brain-title">Second brain</h2>
+    </div>
+    <div class="scroll">
+      <fieldset class="scope">
+        <legend>Opseg</legend>
+        <label><input type="radio" name="scope" value="5min" checked> poslednjih 5 min</label>
+        <label><input type="radio" name="scope" value="ceo"> ceo poziv</label>
+      </fieldset>
+      <div class="buttons">
+        <button type="button" class="ask" data-button="pitanja" disabled>Pitanja</button>
+        <button type="button" class="ask" data-button="paziti" disabled>Na šta paziti</button>
+        <button type="button" class="ask" data-button="skica" disabled>Skica</button>
+        <button type="button" class="ask" data-button="cinjenice" disabled>Činjenice</button>
+      </div>
+      <form id="own-form" class="own" autocomplete="off">
+        <label class="field grow">Svoje pitanje
+          <input id="own-question" type="text" disabled>
+        </label>
+        <button id="own-send" type="submit" class="ask" disabled>Pitaj</button>
+      </form>
+
+      <div id="latest" class="answers" aria-live="polite"></div>
+      <p id="ask-error" class="error" role="alert"></p>
+      <div id="copy-row" class="copy-row" hidden>
+        <button id="copy" type="button" class="quiet">Kopiraj za Claude</button>
+        <textarea id="copy-text" rows="6" readonly hidden aria-label="Upit za ručno kopiranje"></textarea>
+      </div>
+      <div id="older" class="answers"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="after">
+    <h2>Posle poziva</h2>
+    <div class="buttons">
+      <button type="button" class="ask post" data-button="rezime" disabled>Rezime</button>
+      <button type="button" class="ask post" data-button="predlog" disabled>Predlog arhitekture</button>
+      <button type="button" class="ask post" data-button="mejl" disabled>Follow-up mejl</button>
+    </div>
+    <label id="earlier-wrap" class="check" hidden>
+      <input id="include-earlier" type="checkbox"> Uključi ranije pozive sa ovim klijentom
+    </label>
+  </div>
+  <div class="archive">
+    <h2>Raniji pozivi</h2>
+    <p id="no-calls" class="hint">Još nema sačuvanih poziva.</p>
+    <ul id="calls" class="calls"></ul>
+  </div>
+</footer>
+
+<script src="/static/rich.js" defer></script>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
