@@ -1,0 +1,35 @@
+[project]
+name = "second-brain"
+version = "0.1.0"
+description = "Panel sa živim transkriptom Google Meet poziva i Claudeovim odgovorima na dugme"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "httpx",
+    "faster-whisper",
+    "nvidia-cublas-cu12",  # cuBLAS i cuDNN za faster-whisper na kartici
+    "nvidia-cudnn-cu12==9.*",
+    "av<19",  # faster-whisper 1.2.1 zove av.open(metadata_errors=...), što av 19 više ne prima
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["sb*"]
+
+[tool.setuptools.package-data]
+sb = ["static/*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
