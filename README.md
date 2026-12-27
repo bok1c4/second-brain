@@ -17,6 +17,110 @@ Claude always answers in Serbian. The call itself can be Serbian, English or
 auto-detected. Button labels and messages are quoted below in Serbian, as they appear on
 screen, with an English gloss.
 
+## How it works
+
+**Who talks to whom.** Everything inside the large box runs on your machine. Only two
+things leave it: the call itself, which goes to Google Meet like any other call, and the
+text you send to Claude when you press a button.
+
+```mermaid
+flowchart LR
+    subgraph devices["Your devices"]
+        you["Phone or laptop<br/>you, in the Meet call"]
+        panel["Browser<br/>the panel"]
+    end
+
+    meet["Google Meet"]
+    claude["Claude<br/>Anthropic, subscription login"]
+
+    subgraph machine["Your Linux machine"]
+        sb["second-brain service<br/>127.0.0.1:8700"]
+        store[("data/calls<br/>transcripts, answers, audio")]
+        knowledge[("znanje/<br/>knowledge folder")]
+        secondpass["Second pass<br/>Whisper large-v3 on the GPU"]
+        cc["Claude Code<br/>claude -p"]
+        subgraph docker["Docker"]
+            vexa["Vexa API<br/>127.0.0.1:18056"]
+            bot["Bot container<br/>Chromium, joins as Beležnik"]
+            whisper["Whisper unit<br/>large-v3 on the GPU"]
+        end
+    end
+
+    you <-->|"audio and video"| meet
+    bot <-->|"joins as a visible participant"| meet
+    panel <-->|"HTTPS over Tailscale,<br/>or localhost"| sb
+    sb -->|"send and stop the bot,<br/>read the transcript every 2 s,<br/>download the audio"| vexa
+    vexa -->|"starts"| bot
+    bot -->|"call audio"| whisper
+    whisper -->|"text segments"| bot
+    bot -->|"segments and recording"| vexa
+    sb --- store
+    sb --- knowledge
+    sb -->|"audio, after the call"| secondpass
+    sb -->|"prompt in, answer streamed out"| cc
+    cc <-->|"transcript text, knowledge,<br/>your question"| claude
+```
+
+**One call, start to finish.**
+
+```mermaid
+sequenceDiagram
+    actor U as You
+    participant P as Panel
+    participant S as second-brain
+    participant V as Vexa
+    participant B as Bot (Beležnik)
+    participant M as Google Meet
+    participant W as Whisper unit
+    participant C as Claude Code
+
+    U->>M: open the call and join
+    U->>P: paste the link, name the client
+    P->>S: send the bot
+    S->>V: POST /bots
+    V->>B: start the bot container
+    B->>M: ask to join
+    U->>M: admit Beležnik
+
+    loop every 2 seconds while the call runs
+        B->>W: call audio
+        W-->>B: text segments
+        B->>V: segments
+        S->>V: read the transcript
+        S-->>P: new lines, live
+    end
+
+    U->>P: press a button, for example Pitanja
+    P->>S: ask
+    S->>C: rules, knowledge, client brief, transcript
+    C-->>S: answer, streamed
+    S-->>P: answer, streamed
+
+    U->>P: press Završi
+    S->>V: stop the bot
+    B->>M: leave the call
+    S->>V: download the audio, delete Vexa's copy
+    S->>S: second pass, final transcript
+    S-->>P: call finished, after-call buttons unlocked
+```
+
+**The states of a call.** A failure anywhere on this path never touches the Meet call
+itself.
+
+```mermaid
+stateDiagram-v2
+    [*] --> waiting: bot sent
+    waiting --> live: bot admitted
+    waiting --> error: not admitted for 16 minutes, or no call on that link
+    live --> finalizing: Završi pressed, or the bot left or was stopped
+    finalizing --> done: final transcript ready
+    done --> [*]
+    error --> [*]
+```
+
+If the second pass fails, the call still reaches `done` and the archive keeps the live
+transcript.
+
 ## What you need
 
 - A Linux machine with an 8 GB NVIDIA GPU (built and measured on an RTX 4060) and about 45 GB of disk.

@@ -11,6 +11,109 @@ dugme daje Claudeov odgovor: sledeća pitanja, na šta paziti, skicu rešenja,
 - Transkripcija je lokalna (Whisper large-v3 na grafičkoj kartici). Zvuk ne napušta mašinu.
 - Claude se poziva kao `claude -p` pod tvojom prijavom pretplatom. API ključ se ne koristi.
 
+## Kako radi
+
+**Ko sa kim razgovara.** Sve unutar velikog okvira radi na tvojoj mašini. Napolje idu
+samo dve stvari: sam poziv, koji ide na Google Meet kao i svaki drugi, i tekst koji
+šalješ Claudeu kad pritisneš dugme.
+
+```mermaid
+flowchart LR
+    subgraph devices["Tvoji uređaji"]
+        you["Telefon ili laptop<br/>ti, u Meet pozivu"]
+        panel["Browser<br/>panel"]
+    end
+
+    meet["Google Meet"]
+    claude["Claude<br/>Anthropic, prijava pretplatom"]
+
+    subgraph machine["Tvoja Linux mašina"]
+        sb["servis second-brain<br/>127.0.0.1:8700"]
+        store[("data/calls<br/>transkripti, odgovori, zvuk")]
+        knowledge[("znanje/<br/>folder sa znanjem")]
+        secondpass["Drugi prolaz<br/>Whisper large-v3 na kartici"]
+        cc["Claude Code<br/>claude -p"]
+        subgraph docker["Docker"]
+            vexa["Vexa API<br/>127.0.0.1:18056"]
+            bot["Kontejner bota<br/>Chromium, ulazi kao Beležnik"]
+            whisper["Whisper jedinica<br/>large-v3 na kartici"]
+        end
+    end
+
+    you <-->|"zvuk i slika"| meet
+    bot <-->|"ulazi kao vidljiv učesnik"| meet
+    panel <-->|"HTTPS preko Tailscale-a,<br/>ili localhost"| sb
+    sb -->|"šalje i povlači bota,<br/>čita transkript na 2 s,<br/>skida zvuk"| vexa
+    vexa -->|"pokreće"| bot
+    bot -->|"zvuk poziva"| whisper
+    whisper -->|"segmenti teksta"| bot
+    bot -->|"segmenti i snimak"| vexa
+    sb --- store
+    sb --- knowledge
+    sb -->|"zvuk, posle poziva"| secondpass
+    sb -->|"upit unutra, odgovor kako nastaje"| cc
+    cc <-->|"tekst transkripta, znanje,<br/>tvoje pitanje"| claude
+```
+
+**Jedan poziv, od početka do kraja.**
+
+```mermaid
+sequenceDiagram
+    actor U as Ti
+    participant P as Panel
+    participant S as second-brain
+    participant V as Vexa
+    participant B as Bot (Beležnik)
+    participant M as Google Meet
+    participant W as Whisper jedinica
+    participant C as Claude Code
+
+    U->>M: otvoriš poziv i uđeš
+    U->>P: nalepiš link, upišeš klijenta
+    P->>S: pošalji beležnika
+    S->>V: POST /bots
+    V->>B: pokreće kontejner bota
+    B->>M: traži ulazak
+    U->>M: pustiš Beležnika
+
+    loop na svake 2 sekunde dok poziv traje
+        B->>W: zvuk poziva
+        W-->>B: segmenti teksta
+        B->>V: segmenti
+        S->>V: čita transkript
+        S-->>P: novi redovi, uživo
+    end
+
+    U->>P: pritisneš dugme, na primer Pitanja
+    P->>S: pitanje
+    S->>C: pravila, znanje, brief klijenta, transkript
+    C-->>S: odgovor, kako nastaje
+    S-->>P: odgovor, kako nastaje
+
+    U->>P: pritisneš Završi
+    S->>V: povuci bota
+    B->>M: izlazi iz poziva
+    S->>V: skida zvuk, briše Vexinu kopiju
+    S->>S: drugi prolaz, konačan transkript
+    S-->>P: poziv završen, rade dugmad posle poziva
+```
+
+**Stanja poziva.** Kvar bilo gde na ovom putu ne dira sam Meet poziv.
+
+```mermaid
+stateDiagram-v2
+    [*] --> waiting: bot poslat
+    waiting --> live: bot pušten u poziv
+    waiting --> error: nije pušten 16 minuta, ili na linku nema poziva
+    live --> finalizing: pritisnut Završi, ili je bot izašao ili ugašen
+    finalizing --> done: konačan transkript gotov
+    done --> [*]
+    error --> [*]
+```
+
+Ako drugi prolaz ne uspe, poziv ipak stiže do `done`, a u arhivi ostaje transkript
+nastao uživo.
+
 ## Šta ti treba
 
 - Linux mašina sa NVIDIA karticom od 8 GB (građeno i mereno na RTX 4060) i oko 45 GB diska.
