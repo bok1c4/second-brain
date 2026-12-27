@@ -1,0 +1,17 @@
+[Unit]
+Description=Second brain: panel za pozive (transkript uživo i Claude)
+
+[Service]
+WorkingDirectory=%h/second-brain
+EnvironmentFile=%h/second-brain/.env
+# `claude` je u ~/.local/bin, kojeg systemd nema u PATH-u.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Claude ide preko prijave pretplatom, nikad preko API ključa.
+UnsetEnvironment=ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN ANTHROPIC_BASE_URL
+ExecStart=%h/second-brain/.venv/bin/python -m sb
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target
