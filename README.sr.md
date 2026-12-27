@@ -19,32 +19,26 @@ samo dve stvari: sam poziv, koji ide na Google Meet kao i svaki drugi, i tekst k
 
 ```mermaid
 flowchart TB
-    you["Ti, u Meet pozivu<br/>telefon ili laptop"]
     panel["Panel<br/>browser na bilo kom tvom uređaju"]
-    meet["Google Meet"]
+    meet["Google Meet<br/>ti i klijent, u pozivu"]
     claude["Claude<br/>Anthropic, prijava pretplatom"]
 
     subgraph machine["Tvoja Linux mašina"]
-        sb["servis second-brain<br/>127.0.0.1:8700"]
-        files[("Fajlovi na disku<br/>transkripti, odgovori,<br/>zvuk, folder sa znanjem")]
-        secondpass["Drugi prolaz<br/>Whisper large-v3 na kartici"]
+        sb["servis second-brain, 127.0.0.1:8700<br/>arhiva, folder sa znanjem, konačan transkript"]
         cc["Claude Code<br/>claude -p"]
         subgraph docker["Docker"]
             vexa["Vexa API<br/>127.0.0.1:18056"]
-            bot["Kontejner bota<br/>Chromium, ulazi kao Beležnik"]
             whisper["Whisper jedinica<br/>large-v3 na kartici"]
+            bot["Kontejner bota<br/>Chromium, ulazi kao Beležnik"]
         end
     end
 
-    you <-->|"zvuk i slika"| meet
-    meet <-->|"ulazi kao vidljiv učesnik"| bot
-    panel <-->|"HTTPS preko Tailscale-a,<br/>ili localhost"| sb
-    sb -->|"šalje i povlači bota,<br/>čita transkript na 2 s,<br/>skida zvuk"| vexa
-    vexa <-->|"pokreće bota,<br/>prima segmente i snimak"| bot
-    bot <-->|"zvuk poziva tamo,<br/>segmenti teksta nazad"| whisper
-    sb --- files
-    sb -->|"zvuk, posle poziva"| secondpass
-    sb -->|"upit unutra,<br/>odgovor kako nastaje"| cc
+    panel <-->|"HTTPS preko Tailscale-a, ili localhost"| sb
+    sb -->|"šalje i povlači bota,<br/>čita transkript, skida zvuk"| vexa
+    sb -->|"upit unutra, odgovor napolje"| cc
+    vexa <-->|"pokreće bota, prima segmente"| bot
+    whisper <-->|"zvuk unutra, tekst napolje"| bot
+    meet <-->|"vidljiv učesnik"| bot
     cc <-->|"tekst transkripta, znanje,<br/>tvoje pitanje"| claude
 ```
 

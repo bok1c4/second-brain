@@ -25,32 +25,26 @@ text you send to Claude when you press a button.
 
 ```mermaid
 flowchart TB
-    you["You, in the Meet call<br/>phone or laptop"]
     panel["The panel<br/>a browser on any of your devices"]
-    meet["Google Meet"]
+    meet["Google Meet<br/>you and the client, in the call"]
     claude["Claude<br/>Anthropic, subscription login"]
 
     subgraph machine["Your Linux machine"]
-        sb["second-brain service<br/>127.0.0.1:8700"]
-        files[("Files on disk<br/>transcripts, answers,<br/>audio, knowledge folder")]
-        secondpass["Second pass<br/>Whisper large-v3 on the GPU"]
+        sb["second-brain service, 127.0.0.1:8700<br/>archive, knowledge folder, final transcript"]
         cc["Claude Code<br/>claude -p"]
         subgraph docker["Docker"]
             vexa["Vexa API<br/>127.0.0.1:18056"]
-            bot["Bot container<br/>Chromium, joins as Beležnik"]
             whisper["Whisper unit<br/>large-v3 on the GPU"]
+            bot["Bot container<br/>Chromium, joins as Beležnik"]
         end
     end
 
-    you <-->|"audio and video"| meet
-    meet <-->|"joins as a visible participant"| bot
-    panel <-->|"HTTPS over Tailscale,<br/>or localhost"| sb
-    sb -->|"send and stop the bot,<br/>read the transcript every 2 s,<br/>download the audio"| vexa
-    vexa <-->|"starts the bot,<br/>gets segments and recording"| bot
-    bot <-->|"call audio out,<br/>text segments back"| whisper
-    sb --- files
-    sb -->|"audio, after the call"| secondpass
-    sb -->|"prompt in,<br/>answer streamed out"| cc
+    panel <-->|"HTTPS over Tailscale, or localhost"| sb
+    sb -->|"sends and stops the bot,<br/>reads the transcript, gets the audio"| vexa
+    sb -->|"prompt in, answer out"| cc
+    vexa <-->|"starts the bot, gets segments"| bot
+    whisper <-->|"audio in, text out"| bot
+    meet <-->|"visible participant"| bot
     cc <-->|"transcript text, knowledge,<br/>your question"| claude
 ```
 
