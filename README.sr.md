@@ -18,19 +18,15 @@ samo dve stvari: sam poziv, koji ide na Google Meet kao i svaki drugi, i tekst k
 šalješ Claudeu kad pritisneš dugme.
 
 ```mermaid
-flowchart LR
-    subgraph devices["Tvoji uređaji"]
-        you["Telefon ili laptop<br/>ti, u Meet pozivu"]
-        panel["Browser<br/>panel"]
-    end
-
+flowchart TB
+    you["Ti, u Meet pozivu<br/>telefon ili laptop"]
+    panel["Panel<br/>browser na bilo kom tvom uređaju"]
     meet["Google Meet"]
     claude["Claude<br/>Anthropic, prijava pretplatom"]
 
     subgraph machine["Tvoja Linux mašina"]
         sb["servis second-brain<br/>127.0.0.1:8700"]
-        store[("data/calls<br/>transkripti, odgovori, zvuk")]
-        knowledge[("znanje/<br/>folder sa znanjem")]
+        files[("Fajlovi na disku<br/>transkripti, odgovori,<br/>zvuk, folder sa znanjem")]
         secondpass["Drugi prolaz<br/>Whisper large-v3 na kartici"]
         cc["Claude Code<br/>claude -p"]
         subgraph docker["Docker"]
@@ -41,17 +37,14 @@ flowchart LR
     end
 
     you <-->|"zvuk i slika"| meet
-    bot <-->|"ulazi kao vidljiv učesnik"| meet
+    meet <-->|"ulazi kao vidljiv učesnik"| bot
     panel <-->|"HTTPS preko Tailscale-a,<br/>ili localhost"| sb
     sb -->|"šalje i povlači bota,<br/>čita transkript na 2 s,<br/>skida zvuk"| vexa
-    vexa -->|"pokreće"| bot
-    bot -->|"zvuk poziva"| whisper
-    whisper -->|"segmenti teksta"| bot
-    bot -->|"segmenti i snimak"| vexa
-    sb --- store
-    sb --- knowledge
+    vexa <-->|"pokreće bota,<br/>prima segmente i snimak"| bot
+    bot <-->|"zvuk poziva tamo,<br/>segmenti teksta nazad"| whisper
+    sb --- files
     sb -->|"zvuk, posle poziva"| secondpass
-    sb -->|"upit unutra, odgovor kako nastaje"| cc
+    sb -->|"upit unutra,<br/>odgovor kako nastaje"| cc
     cc <-->|"tekst transkripta, znanje,<br/>tvoje pitanje"| claude
 ```
 

@@ -24,19 +24,15 @@ things leave it: the call itself, which goes to Google Meet like any other call,
 text you send to Claude when you press a button.
 
 ```mermaid
-flowchart LR
-    subgraph devices["Your devices"]
-        you["Phone or laptop<br/>you, in the Meet call"]
-        panel["Browser<br/>the panel"]
-    end
-
+flowchart TB
+    you["You, in the Meet call<br/>phone or laptop"]
+    panel["The panel<br/>a browser on any of your devices"]
     meet["Google Meet"]
     claude["Claude<br/>Anthropic, subscription login"]
 
     subgraph machine["Your Linux machine"]
         sb["second-brain service<br/>127.0.0.1:8700"]
-        store[("data/calls<br/>transcripts, answers, audio")]
-        knowledge[("znanje/<br/>knowledge folder")]
+        files[("Files on disk<br/>transcripts, answers,<br/>audio, knowledge folder")]
         secondpass["Second pass<br/>Whisper large-v3 on the GPU"]
         cc["Claude Code<br/>claude -p"]
         subgraph docker["Docker"]
@@ -47,17 +43,14 @@ flowchart LR
     end
 
     you <-->|"audio and video"| meet
-    bot <-->|"joins as a visible participant"| meet
+    meet <-->|"joins as a visible participant"| bot
     panel <-->|"HTTPS over Tailscale,<br/>or localhost"| sb
     sb -->|"send and stop the bot,<br/>read the transcript every 2 s,<br/>download the audio"| vexa
-    vexa -->|"starts"| bot
-    bot -->|"call audio"| whisper
-    whisper -->|"text segments"| bot
-    bot -->|"segments and recording"| vexa
-    sb --- store
-    sb --- knowledge
+    vexa <-->|"starts the bot,<br/>gets segments and recording"| bot
+    bot <-->|"call audio out,<br/>text segments back"| whisper
+    sb --- files
     sb -->|"audio, after the call"| secondpass
-    sb -->|"prompt in, answer streamed out"| cc
+    sb -->|"prompt in,<br/>answer streamed out"| cc
     cc <-->|"transcript text, knowledge,<br/>your question"| claude
 ```
 
