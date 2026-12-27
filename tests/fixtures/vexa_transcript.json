@@ -1,0 +1,390 @@
+{
+  "id": 1,
+  "platform": "google_meet",
+  "native_meeting_id": "abc-defg-hij",
+  "constructed_meeting_url": "https://meet.google.com/abc-defg-hij",
+  "status": "active",
+  "start_time": "2026-12-27T21:17:51.101428Z",
+  "end_time": null,
+  "recordings": [
+    {
+      "id": 480398021319,
+      "source": "bot",
+      "status": "in_progress",
+      "user_id": 1,
+      "created_at": "2026-12-27T21:18:06.253060Z",
+      "meeting_id": 1,
+      "media_files": [
+        {
+          "id": 730852567164,
+          "type": "audio",
+          "format": "webm",
+          "is_final": false,
+          "metadata": {
+            "sample_rate": 16000
+          },
+          "chunk_seq": 26,
+          "created_at": "2026-12-27T21:24:37.543252Z",
+          "chunk_count": 27,
+          "finalized_at": null,
+          "finalized_by": null,
+          "storage_path": "recordings/1/480398021319/2468421a-abc4-4421-8eaa-7e1a5cd15ab1/audio/000026.webm",
+          "first_chunk_at": "2026-12-27T21:18:06.253071Z",
+          "file_size_bytes": 2192046,
+          "storage_backend": "minio",
+          "duration_seconds": null,
+          "capture_started_at_ms": 1798406271170,
+          "last_chunk_size_bytes": 241517
+        }
+      ],
+      "session_uid": "2468421a-abc4-4421-8eaa-7e1a5cd15ab1",
+      "completed_at": null,
+      "playback_url": {
+        "audio": "/recordings/480398021319/master?type=audio",
+        "video": null
+      }
+    }
+  ],
+  "notes": null,
+  "data": {
+    "recordings": [
+      {
+        "id": 480398021319,
+        "source": "bot",
+        "status": "in_progress",
+        "user_id": 1,
+        "created_at": "2026-12-27T21:18:06.253060Z",
+        "meeting_id": 1,
+        "media_files": [
+          {
+            "id": 730852567164,
+            "type": "audio",
+            "format": "webm",
+            "is_final": false,
+            "metadata": {
+              "sample_rate": 16000
+            },
+            "chunk_seq": 26,
+            "created_at": "2026-12-27T21:24:37.543252Z",
+            "chunk_count": 27,
+            "finalized_at": null,
+            "finalized_by": null,
+            "storage_path": "recordings/1/480398021319/2468421a-abc4-4421-8eaa-7e1a5cd15ab1/audio/000026.webm",
+            "first_chunk_at": "2026-12-27T21:18:06.253071Z",
+            "file_size_bytes": 2192046,
+            "storage_backend": "minio",
+            "duration_seconds": null,
+            "capture_started_at_ms": 1798406271170,
+            "last_chunk_size_bytes": 241517
+          }
+        ],
+        "session_uid": "2468421a-abc4-4421-8eaa-7e1a5cd15ab1",
+        "completed_at": null,
+        "playback_url": {
+          "audio": "/recordings/480398021319/master?type=audio",
+          "video": null
+        }
+      }
+    ],
+    "recording_enabled": true,
+    "service_authority": {
+      "mode": "unconfigured",
+      "allow": true,
+      "reason": "unconfigured",
+      "enforced": false,
+      "decided_at": "2026-12-27T21:17:07.304118+00:00",
+      "request_id": "meeting-session:2468421a-abc4-4421-8eaa-7e1a5cd15ab1:admit",
+      "stop_scope": null,
+      "decision_id": "service-authority:unconfigured:f9e43458739166d923b231b5b1b39a79833df9e5c6e5d3095a49a8425233adaa",
+      "service_mode": "bot",
+      "last_boundary_at": null,
+      "last_decision_id": "service-authority:unconfigured:f9e43458739166d923b231b5b1b39a79833df9e5c6e5d3095a49a8425233adaa",
+      "service_identity": "meeting-session:2468421a-abc4-4421-8eaa-7e1a5cd15ab1",
+      "authority_version": "service-authority.v1",
+      "teardown_confirmed": false,
+      "transcription_provider": "vexa",
+      "lifecycle_contract_version": "2026-07-28"
+    },
+    "status_transition": [
+      {
+        "to": "joining",
+        "from": null,
+        "source": "bot_callback",
+        "timestamp": "2026-12-27T21:17:10.862Z",
+        "timestamp_source": "producer"
+      },
+      {
+        "to": "awaiting_admission",
+        "from": "joining",
+        "source": "bot_callback",
+        "timestamp": "2026-12-27T21:17:32.357Z",
+        "timestamp_source": "producer"
+      },
+      {
+        "to": "active",
+        "from": "awaiting_admission",
+        "source": "bot_callback",
+        "timestamp": "2026-12-27T21:17:51.095Z",
+        "timestamp_source": "producer"
+      }
+    ],
+    "transcribe_enabled": true,
+    "transcription_language": {
+      "source": "meeting",
+      "language": "sr",
+      "allowed_languages": []
+    },
+    "transcription_provider": "vexa",
+    "constructed_meeting_url": "https://meet.google.com/abc-defg-hij"
+  },
+  "segments": [
+    {
+      "start": 1798406547.82,
+      "end": 1798406557.92,
+      "text": "Dobar dan, čujemo li se dobro?",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:2:1798406547820",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:22:27.820000Z",
+      "absolute_end_time": "2026-12-27T21:22:37.920000Z"
+    },
+    {
+      "start": 1798406557.92,
+      "end": 1798406568.56,
+      "text": "Koristimo Pantheon, a fakture kucamo ručno.",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:2:1798406557920",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:22:37.920000Z",
+      "absolute_end_time": "2026-12-27T21:22:48.560000Z"
+    },
+    {
+      "start": 1798406568.56,
+      "end": 1798406582.867,
+      "text": "Koliko faktura imate mesečno?",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:2:1798406568560",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:22:48.560000Z",
+      "absolute_end_time": "2026-12-27T21:23:02.867000Z"
+    },
+    {
+      "start": 1798406584.415,
+      "end": 1798406596.935,
+      "text": "Oko četiri stotine, zavisi od sezone.",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:3:1798406584415",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:23:04.415000Z",
+      "absolute_end_time": "2026-12-27T21:23:16.935000Z"
+    },
+    {
+      "start": 1798406596.935,
+      "end": 1798406607.495,
+      "text": "Porudžbine stižu iz webshopa i izvozimo ih u Excel.",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:3:1798406596935",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:23:16.935000Z",
+      "absolute_end_time": "2026-12-27T21:23:27.495000Z"
+    },
+    {
+      "start": 1798406607.495,
+      "end": 1798406608.223,
+      "text": "Probali smo jedan plugin za sync.",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:3:1798406607495",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:23:27.495000Z",
+      "absolute_end_time": "2026-12-27T21:23:28.223000Z"
+    },
+    {
+      "start": 1798406610.78,
+      "end": 1798406621.1,
+      "text": "Pravio je duple unose, pa smo ga ugasili.",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:4:1798406610780",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:23:30.780000Z",
+      "absolute_end_time": "2026-12-27T21:23:41.100000Z"
+    },
+    {
+      "start": 1798406622.824,
+      "end": 1798406625.384,
+      "text": "Da li vaš ERP ima otvoren API?",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:5:1798406622824",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:23:42.824000Z",
+      "absolute_end_time": "2026-12-27T21:23:45.384000Z"
+    },
+    {
+      "start": 1798406626.637,
+      "end": 1798406629.197,
+      "text": "To bih morao da pitam knjigovođu.",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:6:1798406626637",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:23:46.637000Z",
+      "absolute_end_time": "2026-12-27T21:23:49.197000Z"
+    },
+    {
+      "start": 1798406630.496,
+      "end": 1798406633.312,
+      "text": "Važan nam je i code review pre svakog deploy-a.",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:7:1798406630496",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:23:50.496000Z",
+      "absolute_end_time": "2026-12-27T21:23:53.312000Z"
+    },
+    {
+      "start": 1798406634.868,
+      "end": 1798406644.928,
+      "text": "Rok nam je kraj kvartala.",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:8:1798406634868",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:23:54.868000Z",
+      "absolute_end_time": "2026-12-27T21:24:04.928000Z"
+    },
+    {
+      "start": 1798406644.928,
+      "end": 1798406646.608,
+      "text": "Budžet još nije odobren.",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:8:1798406644928",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:24:04.928000Z",
+      "absolute_end_time": "2026-12-27T21:24:06.608000Z"
+    },
+    {
+      "start": 1798406649.934,
+      "end": 1798406655.034,
+      "text": "Ko kod vas održava server?",
+      "language": "sr",
+      "speaker": "Marko",
+      "speaker_key": "ch-0:9",
+      "completed": true,
+      "segment_id": "ch-0:9:1798406649934",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:24:09.934Z",
+      "absolute_end_time": "2026-12-27T21:24:15.034Z"
+    },
+    {
+      "start": 1798406659.42,
+      "end": 1798406662.78,
+      "text": "Imamo jednog spoljnog saradnika.",
+      "language": "sr",
+      "speaker": "Marko",
+      "speaker_key": "ch-0:10",
+      "completed": true,
+      "segment_id": "ch-0:10:1798406659420",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:24:19.420Z",
+      "absolute_end_time": "2026-12-27T21:24:22.780Z"
+    },
+    {
+      "start": 1798406664.534,
+      "end": 1798406671.484,
+      "text": "Pošaljite nam primer izvoza.",
+      "language": "sr",
+      "speaker": "Marko",
+      "speaker_key": "ch-0:11",
+      "completed": true,
+      "segment_id": "ch-0:11:1798406664534",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:24:24.534Z",
+      "absolute_end_time": "2026-12-27T21:24:31.484Z"
+    },
+    {
+      "start": 1798406674.765,
+      "end": 1798406679.885,
+      "text": "Dogovoreno, šaljem sutra.",
+      "language": "sr",
+      "speaker": "Marko",
+      "speaker_key": "ch-0:12",
+      "completed": true,
+      "segment_id": "ch-0:12:1798406674765",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:24:34.765Z",
+      "absolute_end_time": "2026-12-27T21:24:39.885Z"
+    },
+    {
+      "start": 1798406681.694,
+      "end": 1798406682.974,
+      "text": "Koji CRM koristite u prodaji?",
+      "language": "sr",
+      "speaker": "Marko",
+      "speaker_key": "ch-0:13",
+      "completed": true,
+      "segment_id": "ch-0:13:1798406681694",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:24:41.694Z",
+      "absolute_end_time": "2026-12-27T21:24:42.974Z"
+    },
+    {
+      "start": 1798406685.553,
+      "end": 1798406686.513,
+      "text": "Za sada samo",
+      "language": "sr",
+      "speaker": "Marko",
+      "speaker_key": "ch-0:14",
+      "completed": false,
+      "segment_id": "ch-0:14:1798406685553",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:24:45.553Z",
+      "absolute_end_time": "2026-12-27T21:24:46.513Z"
+    },
+    {
+      "start": 1798406686.513,
+      "end": 1798406687.153,
+      "text": "Hvala",
+      "language": "sr",
+      "speaker": "Marko",
+      "speaker_key": "ch-0:14",
+      "completed": false,
+      "segment_id": "ch-0:14:1798406686513",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:24:46.513Z",
+      "absolute_end_time": "2026-12-27T21:24:47.153Z"
+    },
+    {
+      "start": 1798406687.153,
+      "end": 1798406687.857,
+      "text": "Čujemo se",
+      "language": "sr",
+      "speaker": "Marko",
+      "speaker_key": "ch-0:14",
+      "completed": false,
+      "segment_id": "ch-0:14:1798406687153",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:24:47.153Z",
+      "absolute_end_time": "2026-12-27T21:24:47.857Z"
+    }
+  ]
+}

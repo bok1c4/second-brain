@@ -1,0 +1,177 @@
+{
+  "id": 1,
+  "platform": "google_meet",
+  "native_meeting_id": "abc-defg-hij",
+  "constructed_meeting_url": "https://meet.google.com/abc-defg-hij",
+  "status": "completed",
+  "start_time": "2026-12-27T21:17:51.101428Z",
+  "end_time": "2026-12-27T21:25:23.344807Z",
+  "recordings": [
+    {
+      "id": 480398021319,
+      "source": "bot",
+      "status": "completed",
+      "user_id": 1,
+      "created_at": "2026-12-27T21:18:06.253060Z",
+      "meeting_id": 1,
+      "media_files": [
+        {
+          "id": 730852567164,
+          "type": "audio",
+          "format": "webm",
+          "is_final": true,
+          "metadata": {
+            "sample_rate": 16000
+          },
+          "chunk_seq": 30,
+          "created_at": "2026-12-27T21:25:22.246088Z",
+          "chunk_count": 31,
+          "finalized_at": "2026-12-27T21:25:43.393509Z",
+          "finalized_by": "recording_finalizer.master",
+          "storage_path": "recordings/1/480398021319/2468421a-abc4-4421-8eaa-7e1a5cd15ab1/audio/master.webm",
+          "first_chunk_at": "2026-12-27T21:18:06.253071Z",
+          "file_size_bytes": 2913378,
+          "storage_backend": "minio",
+          "duration_seconds": 450.997,
+          "seekable_version": 1,
+          "assembled_chunk_count": 31,
+          "capture_started_at_ms": 1798406271170,
+          "last_chunk_size_bytes": 0
+        }
+      ],
+      "session_uid": "2468421a-abc4-4421-8eaa-7e1a5cd15ab1",
+      "completed_at": "2026-12-27T21:25:22.246106Z",
+      "playback_url": {
+        "audio": "/recordings/480398021319/master?type=audio",
+        "video": null
+      }
+    }
+  ],
+  "notes": null,
+  "data": {
+    "recordings": [
+      {
+        "id": 480398021319,
+        "source": "bot",
+        "status": "completed",
+        "user_id": 1,
+        "created_at": "2026-12-27T21:18:06.253060Z",
+        "meeting_id": 1,
+        "media_files": [
+          {
+            "id": 730852567164,
+            "type": "audio",
+            "format": "webm",
+            "is_final": true,
+            "metadata": {
+              "sample_rate": 16000
+            },
+            "chunk_seq": 30,
+            "created_at": "2026-12-27T21:25:22.246088Z",
+            "chunk_count": 31,
+            "finalized_at": "2026-12-27T21:25:43.393509Z",
+            "finalized_by": "recording_finalizer.master",
+            "storage_path": "recordings/1/480398021319/2468421a-abc4-4421-8eaa-7e1a5cd15ab1/audio/master.webm",
+            "first_chunk_at": "2026-12-27T21:18:06.253071Z",
+            "file_size_bytes": 2913378,
+            "storage_backend": "minio",
+            "duration_seconds": 450.997,
+            "seekable_version": 1,
+            "assembled_chunk_count": 31,
+            "capture_started_at_ms": 1798406271170,
+            "last_chunk_size_bytes": 0
+          }
+        ],
+        "session_uid": "2468421a-abc4-4421-8eaa-7e1a5cd15ab1",
+        "completed_at": "2026-12-27T21:25:22.246106Z",
+        "playback_url": {
+          "audio": "/recordings/480398021319/master?type=audio",
+          "video": null
+        }
+      }
+    ],
+    "stop_requested": true,
+    "completion_reason": "stopped",
+    "recording_enabled": true,
+    "segments_captured": 18,
+    "service_authority": {
+      "mode": "unconfigured",
+      "allow": true,
+      "reason": "unconfigured",
+      "enforced": false,
+      "decided_at": "2026-12-27T21:17:07.304118+00:00",
+      "request_id": "meeting-session:2468421a-abc4-4421-8eaa-7e1a5cd15ab1:admit",
+      "stop_scope": null,
+      "decision_id": "service-authority:unconfigured:f9e43458739166d923b231b5b1b39a79833df9e5c6e5d3095a49a8425233adaa",
+      "service_mode": "bot",
+      "last_boundary_at": null,
+      "last_decision_id": "service-authority:unconfigured:f9e43458739166d923b231b5b1b39a79833df9e5c6e5d3095a49a8425233adaa",
+      "service_identity": "meeting-session:2468421a-abc4-4421-8eaa-7e1a5cd15ab1",
+      "authority_version": "service-authority.v1",
+      "teardown_confirmed": false,
+      "transcription_provider": "vexa",
+      "lifecycle_contract_version": "2026-07-28"
+    },
+    "status_transition": [
+      {
+        "to": "joining",
+        "from": null,
+        "source": "bot_callback",
+        "timestamp": "2026-12-27T21:17:10.862Z",
+        "timestamp_source": "producer"
+      },
+      {
+        "to": "awaiting_admission",
+        "from": "joining",
+        "source": "bot_callback",
+        "timestamp": "2026-12-27T21:17:32.357Z",
+        "timestamp_source": "producer"
+      },
+      {
+        "to": "active",
+        "from": "awaiting_admission",
+        "source": "bot_callback",
+        "timestamp": "2026-12-27T21:17:51.095Z",
+        "timestamp_source": "producer"
+      },
+      {
+        "to": "completed",
+        "from": "active",
+        "source": "bot_callback",
+        "timestamp": "2026-12-27T21:25:23.329Z",
+        "timestamp_source": "producer",
+        "completion_reason": "stopped"
+      }
+    ],
+    "service_provenance": {
+      "bot_outcome": "served",
+      "bot_admitted_at": "2026-12-27T21:17:51.095Z",
+      "bot_departed_at": "2026-12-27T21:25:23.329Z",
+      "transcription_outcome": "served",
+      "transcription_provider": "vexa",
+      "lifecycle_contract_version": "2026-07-28"
+    },
+    "transcribe_enabled": true,
+    "transcription_language": {
+      "source": "meeting",
+      "language": "sr",
+      "allowed_languages": []
+    },
+    "transcription_provider": "vexa",
+    "constructed_meeting_url": "https://meet.google.com/abc-defg-hij"
+  },
+  "segments": [
+    {
+      "start": 1798406547.82,
+      "end": 1798406557.92,
+      "text": "Dobar dan, čujemo li se dobro?",
+      "language": "sr",
+      "speaker": "Marko",
+      "completed": true,
+      "segment_id": "ch-0:2:1798406547820",
+      "source": "glow-bound",
+      "absolute_start_time": "2026-12-27T21:22:27.820000Z",
+      "absolute_end_time": "2026-12-27T21:22:37.920000Z"
+    }
+  ]
+}

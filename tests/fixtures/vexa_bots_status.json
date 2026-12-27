@@ -1,0 +1,99 @@
+{
+  "running": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "platform": "google_meet",
+      "native_meeting_id": "abc-defg-hij",
+      "constructed_meeting_url": "https://meet.google.com/abc-defg-hij",
+      "status": "active",
+      "bot_container_id": "mtg-1-2468421a",
+      "start_time": "2026-12-27T21:17:51.101428Z",
+      "end_time": null,
+      "completion_reason": null,
+      "failure_stage": null,
+      "has_capture": true,
+      "shared": false,
+      "created_at": "2026-12-27T21:17:07.304650Z",
+      "updated_at": "2026-12-27T21:25:07.684071Z",
+      "data": {
+        "recording_enabled": true,
+        "service_authority": {
+          "mode": "unconfigured",
+          "allow": true,
+          "reason": "unconfigured",
+          "enforced": false,
+          "decided_at": "2026-12-27T21:17:07.304118+00:00",
+          "request_id": "meeting-session:2468421a-abc4-4421-8eaa-7e1a5cd15ab1:admit",
+          "stop_scope": null,
+          "decision_id": "service-authority:unconfigured:f9e43458739166d923b231b5b1b39a79833df9e5c6e5d3095a49a8425233adaa",
+          "service_mode": "bot",
+          "last_boundary_at": null,
+          "last_decision_id": "service-authority:unconfigured:f9e43458739166d923b231b5b1b39a79833df9e5c6e5d3095a49a8425233adaa",
+          "service_identity": "meeting-session:2468421a-abc4-4421-8eaa-7e1a5cd15ab1",
+          "authority_version": "service-authority.v1",
+          "teardown_confirmed": false,
+          "transcription_provider": "vexa",
+          "lifecycle_contract_version": "2026-07-28"
+        },
+        "transcribe_enabled": true,
+        "transcription_language": {
+          "source": "meeting",
+          "language": "sr",
+          "allowed_languages": []
+        },
+        "transcription_provider": "vexa",
+        "constructed_meeting_url": "https://meet.google.com/abc-defg-hij"
+      }
+    }
+  ],
+  "running_bots": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "platform": "google_meet",
+      "native_meeting_id": "abc-defg-hij",
+      "constructed_meeting_url": "https://meet.google.com/abc-defg-hij",
+      "status": "active",
+      "bot_container_id": "mtg-1-2468421a",
+      "start_time": "2026-12-27T21:17:51.101428Z",
+      "end_time": null,
+      "completion_reason": null,
+      "failure_stage": null,
+      "has_capture": true,
+      "shared": false,
+      "created_at": "2026-12-27T21:17:07.304650Z",
+      "updated_at": "2026-12-27T21:25:07.684071Z",
+      "data": {
+        "recording_enabled": true,
+        "service_authority": {
+          "mode": "unconfigured",
+          "allow": true,
+          "reason": "unconfigured",
+          "enforced": false,
+          "decided_at": "2026-12-27T21:17:07.304118+00:00",
+          "request_id": "meeting-session:2468421a-abc4-4421-8eaa-7e1a5cd15ab1:admit",
+          "stop_scope": null,
+          "decision_id": "service-authority:unconfigured:f9e43458739166d923b231b5b1b39a79833df9e5c6e5d3095a49a8425233adaa",
+          "service_mode": "bot",
+          "last_boundary_at": null,
+          "last_decision_id": "service-authority:unconfigured:f9e43458739166d923b231b5b1b39a79833df9e5c6e5d3095a49a8425233adaa",
+          "service_identity": "meeting-session:2468421a-abc4-4421-8eaa-7e1a5cd15ab1",
+          "authority_version": "service-authority.v1",
+          "teardown_confirmed": false,
+          "transcription_provider": "vexa",
+          "lifecycle_contract_version": "2026-07-28"
+        },
+        "transcribe_enabled": true,
+        "transcription_language": {
+          "source": "meeting",
+          "language": "sr",
+          "allowed_languages": []
+        },
+        "transcription_provider": "vexa",
+        "constructed_meeting_url": "https://meet.google.com/abc-defg-hij"
+      }
+    }
+  ],
+  "count": 1
+}
