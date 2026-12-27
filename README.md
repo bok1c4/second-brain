@@ -25,28 +25,30 @@ text you send to Claude when you press a button.
 
 ```mermaid
 flowchart TB
-    panel["The panel<br/>a browser on any of your devices"]
-    meet["Google Meet<br/>you and the client, in the call"]
-    claude["Claude<br/>Anthropic, subscription login"]
-
     subgraph machine["Your Linux machine"]
-        sb["second-brain service, 127.0.0.1:8700<br/>archive, knowledge folder, final transcript"]
+        sb["second-brain service<br/>127.0.0.1:8700"]
         cc["Claude Code<br/>claude -p"]
         subgraph docker["Docker"]
             vexa["Vexa API<br/>127.0.0.1:18056"]
             whisper["Whisper unit<br/>large-v3 on the GPU"]
-            bot["Bot container<br/>Chromium, joins as Beležnik"]
+            bot["Bot container<br/>joins as Beležnik"]
         end
     end
+    panel["The panel<br/>browser, any device"]
+    meet["Google Meet<br/>you and the client"]
+    claude["Claude<br/>Anthropic"]
 
-    panel <-->|"HTTPS over Tailscale, or localhost"| sb
-    sb -->|"sends and stops the bot,<br/>reads the transcript, gets the audio"| vexa
+    sb <-->|"HTTPS, Tailscale"| panel
+    sb -->|"bot, transcript, audio"| vexa
     sb -->|"prompt in, answer out"| cc
-    vexa <-->|"starts the bot, gets segments"| bot
+    vexa <-->|"starts bot, gets segments"| bot
     whisper <-->|"audio in, text out"| bot
     meet <-->|"visible participant"| bot
-    cc <-->|"transcript text, knowledge,<br/>your question"| claude
+    cc <-->|"transcript, knowledge,<br/>your question"| claude
 ```
+
+The service also keeps the archive and the knowledge folder on disk, and after the call it
+makes the final transcript itself (Whisper large-v3 on the GPU, in the same process).
 
 **One call, start to finish.**
 
