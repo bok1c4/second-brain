@@ -1,45 +1,48 @@
-# Second brain za pozive
+# Second brain for calls
 
-*A self-hosted panel that shows a live transcript of a Google Meet call and, at the press
-of a button, asks Claude what to ask next, what to watch out for, or for a rough solution
-sketch. A visible bot (Vexa) joins the call, Whisper large-v3 transcribes locally on your
-GPU, and Claude is called through Claude Code (`claude -p`). Single user, one call at a
-time. The interface, prompts and this document are in Serbian.*
+English · [Srpski](README.sr.md)
 
-Panel na tvojoj mašini koji tokom Google Meet poziva prikazuje transkript uživo i na
-dugme daje Claudeov odgovor: sledeća pitanja, na šta paziti, skicu rešenja,
-činjenice. Svaki poziv ostaje u arhivi sa konačnim transkriptom i odgovorima.
+A panel on your own machine that shows a live transcript of a Google Meet call and, at
+the press of a button, gives you Claude's answer: what to ask next, what to watch out
+for, a rough solution sketch, or facts. Every call stays in an archive with its final
+transcript and all answers.
 
-- Panel: <http://127.0.0.1:8700> (sa telefona i laptopa preko Tailscale adrese, vidi dole).
-- U poziv ulazi vidljiv bot pod imenom **Beležnik** (Vexa, radi lokalno u Dockeru).
-- Transkripcija je lokalna (Whisper large-v3 na grafičkoj kartici). Zvuk ne napušta mašinu.
-- Claude se poziva kao `claude -p` pod tvojom prijavom pretplatom. API ključ se ne koristi.
+- Panel: <http://127.0.0.1:8700> (from a phone or laptop through your Tailscale address, see below).
+- A visible bot named **Beležnik** ("note-taker") joins the call (Vexa, running locally in Docker).
+- Transcription is local (Whisper large-v3 on your GPU). Audio never leaves the machine.
+- Claude is called as `claude -p` under your subscription login. No API key is used.
 
-## Šta ti treba
+**Language.** The panel, its messages and the prompts sent to Claude are in Serbian, and
+Claude always answers in Serbian. The call itself can be Serbian, English or
+auto-detected. Button labels and messages are quoted below in Serbian, as they appear on
+screen, with an English gloss.
 
-- Linux mašina sa NVIDIA karticom od 8 GB (građeno i mereno na RTX 4060) i oko 45 GB diska.
-- Docker sa NVIDIA Container Toolkit-om (`docker run --gpus all …` mora da radi).
-- [Vexa](https://github.com/Vexa-ai/vexa) v1.0.2, hostovana lokalno, sa svojom Whisper jedinicom.
-- [Claude Code](https://claude.com/claude-code) prijavljen pretplatom (`claude auth login`).
-  U okruženju ne sme da postoji `ANTHROPIC_API_KEY`; aplikacija ga i sama uklanja iz podprocesa.
-- Python 3.11 ili noviji, `ffmpeg`, i Tailscale ako panel otvaraš sa drugih uređaja.
+## What you need
 
-Ovo je alat za jednog korisnika na sopstvenoj mašini. Panel nema prijavu: sluša samo na
-`127.0.0.1` i prima zahteve samo sa te adrese i sa tvoje Tailscale mreže. Ne izlaži ga internetu.
+- A Linux machine with an 8 GB NVIDIA GPU (built and measured on an RTX 4060) and about 45 GB of disk.
+- Docker with the NVIDIA Container Toolkit (`docker run --gpus all …` must work).
+- [Vexa](https://github.com/Vexa-ai/vexa) v1.0.2, self-hosted, with its own Whisper unit.
+- [Claude Code](https://claude.com/claude-code) logged in with a subscription (`claude auth login`).
+  `ANTHROPIC_API_KEY` must not be set in the environment; the app also strips it from the subprocess.
+- Python 3.11 or newer, `ffmpeg`, and Tailscale if you open the panel from other devices.
 
-## Instalacija
+This is a tool for one person on their own machine. The panel has no login: it listens
+only on `127.0.0.1` and accepts requests only from that address and from your Tailscale
+network. Do not expose it to the internet.
 
-Uputstvo pretpostavlja da je repo u `~/second-brain`, a Vexa u `~/vexa`; ako nisu, ispravi
-putanje u `deploy/second-brain.service`.
+## Installation
+
+These steps assume the repo is in `~/second-brain` and Vexa in `~/vexa`; if not, fix the
+paths in `deploy/second-brain.service`.
 
 ```bash
 git clone --branch v1.0.2 https://github.com/Vexa-ai/vexa.git ~/vexa && cd ~/vexa && make all
 ```
 
-`make all` ispiše API ključ. Zatim podigni Whisper jedinicu (`MODEL_SIZE=large-v3`,
-`COMPUTE_TYPE=int8` i `API_TOKEN` u njenom `.env`) i upiši njenu adresu i token u Vexin
-`.env` (`TRANSCRIPTION_SERVICE_URL`, `TRANSCRIPTION_SERVICE_TOKEN`); tačni koraci i zamke su
-u `docs/spikes.md`, odeljak „Vexa“.
+`make all` prints an API key. Then bring up the Whisper unit (`MODEL_SIZE=large-v3`,
+`COMPUTE_TYPE=int8` and an `API_TOKEN` in its `.env`) and put its address and token into
+Vexa's `.env` (`TRANSCRIPTION_SERVICE_URL`, `TRANSCRIPTION_SERVICE_TOKEN`). The exact
+steps and pitfalls are in `docs/spikes.md`, section "Vexa" (in Serbian).
 
 ```bash
 cd ~/vexa/meetings/transcription/deploy && docker compose up -d --build
@@ -53,109 +56,114 @@ cd ~/second-brain && python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 cp .env.example .env && chmod 600 .env && cp -r znanje.primer znanje
 ```
 
-U `.env` upiši `SB_VEXA_KEY` i `SB_MY_NAMES` (tvoje ime kako ga Meet prikazuje). Proveri
-testove, pa pokreni servis (odeljak „Servis“ dole):
+In `.env`, set `SB_VEXA_KEY` and `SB_MY_NAMES` (your name as Meet displays it). Run the
+tests, then start the service (section "Service" below):
 
 ```bash
 .venv/bin/pytest -q
 ```
 
-## Kako se vodi poziv
+## Running a call
 
-1. Zakaži ili otvori Meet poziv kao i do sada.
-2. U panelu nalepi link poziva, upiši klijenta i pritisni **Pošalji beležnika**.
-3. Beležnik traži ulazak u poziv. Pusti ga.
-4. Na početku reci klijentu:
-   **"Ovaj razgovor se transkribuje radi beleški, da li je to u redu?"**
-5. Transkript teče u panelu. Dugmad pritiskaš kad ti zatrebaju.
-6. Kad se poziv završi (ili pritisneš **Završi**), bot izlazi, a snimak se još jednom
-   obradi u konačan transkript. Posle toga rade **Rezime**, **Predlog arhitekture** i
-   **Follow-up mejl**.
+1. Schedule or open a Meet call as you normally would.
+2. In the panel, paste the call link, type the client's name and press **Pošalji beležnika** (send the note-taker).
+3. Beležnik asks to join the call. Admit it.
+4. At the start, tell the client the conversation is being transcribed for notes and ask
+   whether that is all right.
+5. The transcript flows in the panel. Press the buttons when you need them.
+6. When the call ends (or you press **Završi**, finish), the bot leaves and the recording
+   is processed once more into the final transcript. After that **Rezime** (summary),
+   **Predlog arhitekture** (architecture proposal) and **Follow-up mejl** become available.
 
-Opseg **poslednjih 5 min** šalje Claudeu samo skorašnji deo razgovora; **ceo poziv**
-šalje sve. Dugme **Činjenice** jedino pretražuje internet, pa je sporije.
+Buttons during the call: **Pitanja** (next questions), **Na šta paziti** (what to watch
+out for), **Skica** (solution sketch), **Činjenice** (facts) and a field for your own
+question. The scope **poslednjih 5 min** sends Claude only the recent part of the
+conversation; **ceo poziv** sends everything. **Činjenice** is the only button that
+searches the web, so it is slower.
 
-Svaki odgovor počinje onim što je klijent zaista rekao, sa citatom i vremenom. Sve
-što ne potiče iz transkripta ili iz foldera sa znanjem nosi oznaku **PROVERITI**.
+Every answer starts with what the client actually said, quoted with a timestamp.
+Anything that does not come from the transcript or the knowledge folder is marked
+**PROVERITI** (verify).
 
-### Pre poziva sa klijentom
+### Before a call with a client
 
-Otvori panel pet minuta ranije. Ako ispod forme nema crvene poruke, sve radi: Vexa,
-transkripcija i prijava na Claude. Crvena poruka kaže šta ne radi.
+Open the panel five minutes early. If there is no red message under the form, everything
+works: Vexa, transcription and the Claude login. A red message says what is down.
 
-- **Beležnika šalji kad si u pozivu**, najviše 20 minuta pre nego što neko progovori.
-  Bot sam izlazi ako 20 minuta nikoga ne čuje.
-- **Bot najduže ostaje 4 sata** (Vexino ograničenje).
-- **Prijava na Claude ističe** na datum koji pokazuje `claude auth status`
-  (`loginExpiresAt`). Panel upozorava pet dana ranije; obnavlja se sa `claude auth login`.
-- **Računar ne sme da se uspava** dok poziv traje; isključi uspavljivanje na struji.
+- **Send the bot once you are in the call**, at most 20 minutes before anyone speaks.
+  The bot leaves by itself if it hears no one for 20 minutes.
+- **The bot stays for at most 4 hours** (a Vexa limit).
+- **The Claude login expires** on the date shown by `claude auth status`
+  (`loginExpiresAt`). The panel warns five days ahead; renew with `claude auth login`.
+- **The computer must not go to sleep** during a call; turn off suspend on AC power.
 
-### Limit od 60 minuta
+### The 60-minute limit
 
-Na besplatnom Google nalogu poziv sa tri ili više učesnika prekida se u 60. minutu,
-a Beležnik se računa kao učesnik. Panel pokazuje koliko poziv traje i u 50. minutu
-upozorava. Za duži razgovor otvori nov poziv i ponovo pošalji beležnika; oba poziva
-ostaju u arhivi pod istim klijentom.
+On a free Google account a call with three or more participants is cut off at 60
+minutes, and Beležnik counts as a participant. The panel shows how long the call has
+been running and warns at minute 50. For a longer conversation, open a new call and send
+the bot again; both calls stay in the archive under the same client.
 
-## Folder sa znanjem
+## Knowledge folder
 
-`znanje/` su obični tekstualni fajlovi koje uređuješ u bilo kom editoru. Čitaju se
-pri svakom pritisku na dugme, pa izmena važi odmah. Folder je van gita (`.gitignore`), da
-cene i beleške o klijentima ne završe u repou; polazni šabloni su u `znanje.primer/`.
+`znanje/` holds plain text files you edit in any editor. They are read on every button
+press, so a change takes effect immediately. The folder is outside git (`.gitignore`) so
+that prices and client notes never end up in the repo; starter templates are in
+`znanje.primer/`.
 
-| Fajl | Šta je |
+| File | What it is |
 |---|---|
-| `znanje/usluge.md` | šta nudiš, šta ne radiš, kako naplaćuješ, reference |
-| `znanje/playbook-erp.md`, `playbook-crm.md`, `playbook-ecommerce.md` | pitanja koja uvek postavljaš, česti rizici, tipična rešenja |
-| `znanje/klijenti/<slug>.md` | brief o jednom klijentu pre poziva |
+| `znanje/usluge.md` | what you offer, what you don't do, how you charge, references |
+| `znanje/playbook-erp.md`, `playbook-crm.md`, `playbook-ecommerce.md` | questions you always ask, common risks, typical solutions |
+| `znanje/klijenti/<slug>.md` | a brief about one client before the call |
 
-Šabloni imaju samo naslove; pravi sadržaj upisuješ ti. U odgovor ulaze
-svi `.md` fajlovi iz korena foldera `znanje/`.
+The templates contain headings only; the real content is yours to write. Every `.md`
+file in the root of `znanje/` goes into each answer.
 
-**Brief klijenta.** Kopiraj `znanje/klijenti/_primer.md` u `znanje/klijenti/<slug>.md`.
-Slug je ime klijenta onako kako ga upisuješ u panel, malim slovima, bez kvačica, sa
-crticom umesto razmaka i tačaka: `Petrović d.o.o.` je `petrovic-d-o-o.md`. Po istom
-imenu se pozivu pridružuju i raniji pozivi sa tim klijentom, zato ime uvek piši isto
-(panel ga nudi iz ranijih poziva).
+**Client brief.** Copy `znanje/klijenti/_primer.md` to `znanje/klijenti/<slug>.md`. The
+slug is the client's name as you type it in the panel, in lower case, without
+diacritics, with a hyphen in place of spaces and dots: `Petrović d.o.o.` becomes
+`petrovic-d-o-o.md`. Earlier calls with the same client are attached by the same name,
+so always spell it the same way (the panel suggests names from earlier calls).
 
-## Šta znače poruke
+## What the messages mean
 
-| Poruka | Šta se desilo | Šta da uradiš |
+| Message | What happened | What to do |
 |---|---|---|
-| Ovo nije Google Meet link | Link nije oblika `meet.google.com/abc-defg-hij`. Bot nije poslat. | Nalepi link Meet poziva. |
-| Već postoji poziv u toku | Radi se jedan poziv u isto vreme. | Završi tekući poziv, pa pošalji bota. |
-| Beležnik nije poslat: … | Vexa nije primila zahtev i bot ne radi. (Ako bot ipak radi, poziv se otvara nad njim.) | Proveri Vexu (dole), pa pokušaj ponovo. |
-| Beležnik čeka da ga pustite u poziv | Bot kuca na vrata poziva. | Pusti ga u Meet-u. |
-| Beležnik nije pušten u poziv | Niko ga nije pustio 16 minuta, ili je odbijen. | Pošalji ga ponovo. |
-| Poziv na tom linku nije pronađen. … | Vexa nije našla Meet poziv sa tim kodom. | Proveri link i pošalji bota ponovo. |
-| Beležnik je sam izašao iz poziva jer dugo nikoga nije čuo. … | U pozivu je 20 minuta bila tišina, ili su svi izašli a nisi pritisnuo Završi. | Ako poziv još traje, pošalji bota ponovo. Transkript je sačuvan. |
-| Vexa ne radi: … / Transkripcija ne radi: … | Provera sistema na 30 s: Vexa ili Whisper jedinica ne odgovara. | Pokreni Vexu (dole) pre nego što pošalješ bota. |
-| Prijava na Claude ističe za N dana. … | Prijava pretplatom uskoro prestaje da važi. | U terminalu pokreni `claude auth login`. |
-| Panel ne dobija odgovor od servisa na računaru. | Servis `second-brain` ne radi ili nema mreže do njega. | Proveri Tailscale; na računaru `systemctl --user status second-brain`. |
-| Veza je prekinuta. Odgovor se i dalje piše; sačekajte. | Veza je pukla usred odgovora. Claude ga piše do kraja na računaru. | Ništa; odgovor se pojavi sam kad bude gotov. |
-| Poziv nema transkript | U završenom pozivu niko nije govorio. | Nema šta da se rezimira. |
-| Transkripcija trenutno ne radi. Poziv se nastavlja normalno. | Vexa ne odgovara. Razgovor sa klijentom nije pogođen. | Nastavi poziv; transkript se nastavlja sam kad se Vexa vrati. |
-| Beležnik više nije u pozivu. Sprema se konačan transkript. | Bot je izašao; snimak se obrađuje. | Sačekaj (do oko minut za dug poziv). Nov poziv možeš da pokreneš odmah. |
-| Beležnik je prekinut pre kraja poziva (…) | Bot je ugašen ili izbačen, a ti nisi pritisnuo Završi. | Transkript do tog trenutka je sačuvan. Ako poziv još traje, pošalji bota ponovo. |
-| Konačan transkript nije napravljen (…) / je ispao prazan | Drugi prolaz nije uspeo (npr. nema mesta na kartici). | U arhivi je transkript nastao uživo. Zvuk ostaje u `data/calls/<id>/audio.webm` 30 dana. |
-| Još nema transkripta | U izabranom opsegu nema završenih rečenica. Claude nije pozvan. | Sačekaj da neko nešto kaže, ili izaberi "ceo poziv". |
-| Odgovor je u toku | Prethodni odgovor još stiže. | Sačekaj da se završi. |
-| Dostupno posle poziva | Rezime, Predlog arhitekture i Follow-up mejl rade tek kad je konačan transkript gotov. | Sačekaj kraj poziva. |
-| Claude nije odgovorio za 90 s (ili 180 s) | Claude Code je predugo ćutao. Rok je 90 s za dugmad tokom poziva, 180 s za Činjenice i dugmad posle poziva. | Pritisni ponovo, ili **Kopiraj za Claude**. |
-| Crvena poruka na engleskom ispod dugmadi | Claudeova poruka (potrošen limit, istekla prijava). | **Kopiraj za Claude** stavlja isti upit u clipboard; nalepi ga u Claude aplikaciju. |
-| Claude nije prijavljen pretplatom. … | `claude auth status` ne pokazuje prijavu pretplatom. | U terminalu pokreni `claude auth login`. |
-| Poziv traje 50 minuta. … | Bliži se limit besplatnog naloga. | Privedi kraju ili pripremi nov poziv. |
+| Ovo nije Google Meet link | The link is not of the form `meet.google.com/abc-defg-hij`. No bot was sent. | Paste a Meet call link. |
+| Već postoji poziv u toku | Only one call runs at a time. | Finish the current call, then send the bot. |
+| Beležnik nije poslat: … | Vexa did not accept the request and no bot is running. (If a bot is running after all, the call opens on top of it.) | Check Vexa (below), then try again. |
+| Beležnik čeka da ga pustite u poziv | The bot is knocking at the call. | Admit it in Meet. |
+| Beležnik nije pušten u poziv | Nobody admitted it for 16 minutes, or it was denied. | Send it again. |
+| Poziv na tom linku nije pronađen. … | Vexa found no Meet call with that code. | Check the link and send the bot again. |
+| Beležnik je sam izašao iz poziva jer dugo nikoga nije čuo. … | The call was silent for 20 minutes, or everyone left and you did not press Završi. | If the call is still going, send the bot again. The transcript is saved. |
+| Vexa ne radi: … / Transkripcija ne radi: … | System check every 30 s: Vexa or the Whisper unit is not responding. | Start Vexa (below) before sending the bot. |
+| Prijava na Claude ističe za N dana. … | The subscription login is about to expire. | Run `claude auth login` in a terminal. |
+| Panel ne dobija odgovor od servisa na računaru. | The `second-brain` service is down or unreachable. | Check Tailscale; on the machine, `systemctl --user status second-brain`. |
+| Veza je prekinuta. Odgovor se i dalje piše; sačekajte. | The connection dropped mid-answer. Claude keeps writing it on the machine. | Nothing; the answer appears by itself when done. |
+| Poziv nema transkript | Nobody spoke in the finished call. | There is nothing to summarise. |
+| Transkripcija trenutno ne radi. Poziv se nastavlja normalno. | Vexa is not responding. The conversation with the client is unaffected. | Carry on; the transcript resumes by itself when Vexa is back. |
+| Beležnik više nije u pozivu. Sprema se konačan transkript. | The bot has left; the recording is being processed. | Wait (up to about a minute for a long call). You can start a new call right away. |
+| Beležnik je prekinut pre kraja poziva (…) | The bot was stopped or removed and you did not press Završi. | The transcript up to that point is saved. If the call is still going, send the bot again. |
+| Konačan transkript nije napravljen (…) / je ispao prazan | The second pass failed (for example, no room on the GPU). | The archive keeps the live transcript. The audio stays in `data/calls/<id>/audio.webm` for 30 days. |
+| Još nema transkripta | No finished sentences in the chosen scope. Claude was not called. | Wait until someone says something, or choose "ceo poziv". |
+| Odgovor je u toku | The previous answer is still arriving. | Wait for it to finish. |
+| Dostupno posle poziva | Rezime, Predlog arhitekture and Follow-up mejl work only once the final transcript is ready. | Wait for the call to end. |
+| Claude nije odgovorio za 90 s (ili 180 s) | Claude Code stayed silent too long. The limit is 90 s for in-call buttons, 180 s for Činjenice and the after-call buttons. | Press again, or use **Kopiraj za Claude**. |
+| A red message in English under the buttons | Claude's own message (usage limit reached, login expired). | **Kopiraj za Claude** (copy for Claude) puts the same prompt on the clipboard; paste it into the Claude app. |
+| Claude nije prijavljen pretplatom. … | `claude auth status` does not show a subscription login. | Run `claude auth login` in a terminal. |
+| Poziv traje 50 minuta. … | The free-account limit is near. | Wrap up, or prepare a new call. |
+| Veza sa panelom je prekinuta. Pokušavam ponovo… | The panel gets no response from the service (restart, network). | Nothing; the panel reconnects by itself every 3 s. |
 
-| Veza sa panelom je prekinuta. Pokušavam ponovo… | Panel ne dobija odgovor od servisa (restart, mreža). | Ništa; panel se sam javlja ponovo na 3 s. |
+If **Završi** does not remove the bot from the call, press it once more: the call is
+then closed on our side and the final transcript is made from what was recorded.
 
-Ako **Završi** ne izbaci bota iz poziva, pritisni ga još jednom: poziv se tada zatvara sa naše
-strane i konačan transkript se pravi od onoga što je snimljeno.
+A failure of the bot, the transcription or Claude does not affect the call with the
+client.
 
-Kvar bota, transkripcije ili Claudea ne utiče na sam poziv sa klijentom.
+## Service
 
-## Servis
-
-Panel radi kao korisnički systemd servis i diže se sam posle restarta mašine.
+The panel runs as a systemd user service and starts by itself after a reboot.
 
 ```bash
 systemctl --user status second-brain
@@ -173,25 +181,25 @@ systemctl --user start second-brain
 journalctl --user -u second-brain -n 50
 ```
 
-Prva instalacija:
+First installation:
 
 ```bash
 mkdir -p ~/.config/systemd/user && cp deploy/second-brain.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now second-brain && loginctl enable-linger "$USER"
 ```
 
-Podešavanja su u `.env` (sve promenljive i podrazumevane vrednosti su u `.env.example`).
-Posle izmene `.env` restartuj servis. `.env` ne sme da sadrži `ANTHROPIC_API_KEY` ni
-`ANTHROPIC_AUTH_TOKEN`.
+Settings live in `.env` (all variables and their defaults are in `.env.example`).
+Restart the service after changing `.env`. `.env` must not contain `ANTHROPIC_API_KEY`
+or `ANTHROPIC_AUTH_TOKEN`.
 
 ### Vexa
 
-Vexa i njena Whisper jedinica su Docker kontejneri koji se sami dižu sa mašinom.
+Vexa and its Whisper unit are Docker containers that start with the machine.
 
 ```bash
 docker ps --format '{{.Names}}\t{{.Status}}' | grep -E 'vexa|transcription'
 ```
 
-Ako ne rade:
+If they are not running:
 
 ```bash
 cd ~/vexa && make all
@@ -201,12 +209,13 @@ cd ~/vexa && make all
 cd ~/vexa/meetings/transcription/deploy && docker compose up -d
 ```
 
-`make all` svaki put ispiše nov API ključ; stari i dalje važi, pa `.env` ne moraš da menjaš.
+`make all` prints a new API key every time; the old one stays valid, so `.env` does not
+need to change.
 
-### Sa telefona i laptopa
+### From a phone or laptop
 
-Panel sluša samo na `127.0.0.1`. Sa drugih uređaja se otvara preko Tailscale mreže:
-instaliraj Tailscale na telefon i laptop, prijavi se istim nalogom, pa na ovoj mašini:
+The panel listens only on `127.0.0.1`. Other devices reach it over Tailscale: install
+Tailscale on the phone and laptop, sign in with the same account, then on this machine:
 
 ```bash
 tailscale serve --bg 8700
@@ -216,45 +225,48 @@ tailscale serve --bg 8700
 tailscale serve status
 ```
 
-Druga komanda ispisuje HTTPS adresu (`https://<ime-mašine>.<mreža>.ts.net`) na kojoj
-se panel otvara sa tvojih uređaja. Adresa nije vidljiva sa interneta.
+The second command prints the HTTPS address (`https://<machine>.<tailnet>.ts.net`) where
+the panel opens from your devices. The address is not reachable from the internet.
 
-## Šta mašina može uporedo
+## What the machine can run alongside
 
-Izmereno na RTX 4060 (8 GB) i 64 GB RAM-a; brojke su u `docs/spikes.md`, dnevniku gradnje na toj mašini.
+Measured on an RTX 4060 (8 GB) with 64 GB of RAM; the numbers are in `docs/spikes.md`,
+the build log from that machine (in Serbian).
 
-- Tokom poziva sistem drži oko 2 GB memorije kartice i oko 5 GB RAM-a. Ostaje dovoljno
-  za Meet u browseru, video i lagan razvoj.
-- Konačan transkript posle poziva popne karticu na oko 6,6 GB: desetak sekundi za poziv
-  od 7,5 minuta (izmereno), po proceni oko minut za poziv od sat vremena. Za to vreme ne
-  pokreći ništa što traži karticu.
-- `SB_FINAL_COMPUTE=int8_float16` je podešen jer `float16` ne staje na karticu od 8 GB dok
-  Vexina Whisper jedinica radi.
+- During a call the system holds about 2 GB of GPU memory and about 5 GB of RAM. That
+  leaves enough for Meet in a browser, video and light development.
+- The final transcript after a call raises GPU use to about 6.6 GB: around ten seconds
+  for a 7.5-minute call (measured), an estimated minute for a one-hour call. Do not start
+  anything GPU-heavy during that time.
+- `SB_FINAL_COMPUTE=int8_float16` is the default because `float16` does not fit on an
+  8 GB card while Vexa's Whisper unit is loaded.
 
-## Podaci
+## Data
 
-- Pozivi su u `data/calls/<id>/`: `meta.json`, `live.jsonl`, `final.jsonl`,
+- Calls are in `data/calls/<id>/`: `meta.json`, `live.jsonl`, `final.jsonl`,
   `answers.jsonl`, `audio.webm`.
-- Transkripti i odgovori ostaju dok ih ne obrišeš (**Obriši** uz poziv u listi
-  "Raniji pozivi" briše ceo poziv).
-- Zvuk se posle poziva skida u `audio.webm`, a Vexina kopija se odmah briše. Naš fajl se
-  briše sam posle 30 dana.
-- **Vexa čuva svoj primerak transkripta nastalog uživo** u svojoj bazi (Docker volumen na ovoj
-  mašini). **Obriši** u panelu ga ne dira. Vexa ga briše sama 30 dana posle kraja poziva
-  ako u `~/vexa/meetings/shared/deploy/compose/.env` upišeš `MEETING_RETENTION_DAYS=30`
-  (podrazumevano je prazno, pa Vexa ništa ne briše). Posle izmene u istom folderu pokreni
+- Transcripts and answers stay until you delete them (**Obriši**, delete, next to a call
+  in the "Raniji pozivi" list removes the whole call).
+- After a call the audio is downloaded to `audio.webm` and Vexa's copy is deleted right
+  away. Our file is deleted automatically after 30 days.
+- **Vexa keeps its own copy of the live transcript** in its database (a Docker volume on
+  the same machine). **Obriši** in the panel does not touch it. Vexa deletes it 30 days
+  after the call ends if you set `MEETING_RETENTION_DAYS=30` in
+  `~/vexa/meetings/shared/deploy/compose/.env` (empty by default, so Vexa deletes
+  nothing). After changing it, run this in the same folder:
   `docker compose -p vexa-v012 -f docker-compose.yml up -d --no-build`.
 
-## Razvoj
+## Development
 
 ```bash
 .venv/bin/pytest -q
 ```
 
-Dizajn je u `docs/superpowers/specs/`, plan gradnje u `docs/superpowers/plans/`, a
-nalazi proba i prijemne provere u `docs/spikes.md`.
+The design is in `docs/superpowers/specs/`, the build plan in `docs/superpowers/plans/`,
+and the spike findings and acceptance results in `docs/spikes.md`. All three are in
+Serbian.
 
-## Licenca
+## License
 
-MIT, vidi [LICENSE](LICENSE). Vexa, Whisper i Claude Code su zasebni projekti sa svojim
-licencama i uslovima; ovaj repo ne sadrži njihov kod.
+MIT, see [LICENSE](LICENSE). Vexa, Whisper and Claude Code are separate projects with
+their own licenses and terms; this repo contains none of their code.
